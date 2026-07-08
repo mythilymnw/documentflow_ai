@@ -251,7 +251,7 @@ class GeminiServiceImpl implements GeminiService {
 You are an expert software documentation generator.
 Analyze the uploaded application demo video.
 
-Your task is to identify the application's name, screens, user workflow, and key features, and then return this information in a specific JSON format.
+Your task is to identify the application's name, screens, user workflow, key features, and user guidance, and then return this information in a specific JSON format.
 
 **IMPORTANT**: The JSON response MUST strictly follow this structure. Do not add extra fields or deviate from the specified format.
 
@@ -259,6 +259,7 @@ Your task is to identify the application's name, screens, user workflow, and key
 - `screens`: (array of objects) A list of all identified screens. Each object must have a `screenName` key.
 - `workflow`: (array of objects) A list of steps in the user workflow. Each object must have `step` and `description` keys.
 - `features`: (array of objects) A list of key features. Each object must have `featureName` and `description` keys.
+- `userGuidance`: (array of objects) A list of steps for user guidance. Each object must have `step`, `title`, `instruction`, and `expectedResult` keys.
 
 Example of the required JSON structure:
 ```json
@@ -290,6 +291,14 @@ Example of the required JSON structure:
     {
       "featureName": "Dashboard Overview",
       "description": "Provides a summary of key information after login."
+    }
+  ],
+  "userGuidance": [
+    {
+      "step": 1,
+      "title": "Open Application",
+      "instruction": "Launch the application from your device.",
+      "expectedResult": "The Home screen is displayed."
     }
   ]
 }

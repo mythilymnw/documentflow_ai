@@ -3,6 +3,7 @@ import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:docuflow_ai/model/feature_model.dart';
 import 'package:docuflow_ai/model/screen_model.dart';
+import 'package:docuflow_ai/model/user_guidance_model.dart';
 import 'package:docuflow_ai/model/workflow_model.dart';
 
 part 'documentation_model.g.dart';
@@ -15,6 +16,8 @@ abstract class DocumentationModel implements Built<DocumentationModel, Documenta
   BuiltList<WorkflowModel> get workflow;
 
   BuiltList<FeatureModel> get features;
+
+  BuiltList<UserGuidanceModel> get userGuidance;
 
   DocumentationModel._();
 

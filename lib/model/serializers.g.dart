@@ -11,6 +11,7 @@ Serializers _$serializers =
           ..add(DocumentationModel.serializer)
           ..add(FeatureModel.serializer)
           ..add(ScreenModel.serializer)
+          ..add(UserGuidanceModel.serializer)
           ..add(WorkflowModel.serializer)
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(ScreenModel)]),
@@ -23,6 +24,12 @@ Serializers _$serializers =
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(FeatureModel)]),
             () => ListBuilder<FeatureModel>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(UserGuidanceModel),
+            ]),
+            () => ListBuilder<UserGuidanceModel>(),
           ))
         .build();
 

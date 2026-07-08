@@ -1,4 +1,5 @@
 import 'package:docuflow_ai/model/documentation_model.dart';
+import 'package:docuflow_ai/model/user_guidance_model.dart';
 import 'package:flutter/material.dart';
 
 /// A page to display the generated documentation.
@@ -43,7 +44,6 @@ class DocumentationPage extends StatelessWidget {
                   context: context,
                   title: 'Workflow',
                   icon: Icons.route,
-                  // items: documentation.workflow.map((w) => w.workflowName).toList(),
                   items: documentation.workflow
                       .map((w) => "Step ${w.step}: ${w.description}")
                       .toList(),
@@ -57,6 +57,10 @@ class DocumentationPage extends StatelessWidget {
                   icon: Icons.star,
                   items: documentation.features.map((f) => f.featureName).toList(),
                 ),
+                const SizedBox(height: 16),
+
+                // User Guidance Section
+                _buildUserGuidanceCard(context),
               ],
             ),
           ),
@@ -114,4 +118,64 @@ class DocumentationPage extends StatelessWidget {
       ),
     );
   }
+
+  Widget _buildUserGuidanceCard(BuildContext context) {
+    return Card(
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.lightbulb_outline, color: Theme.of(context).colorScheme.primary),
+                const SizedBox(width: 8),
+                Text(
+                  'User Guidance',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ],
+            ),
+            const Divider(height: 24),
+            if (documentation.userGuidance.isEmpty)
+              const Text('No guidance found.', style: TextStyle(color: Colors.grey))
+            else
+              ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: documentation.userGuidance.length,
+                separatorBuilder: (_, __) => const Divider(),
+                itemBuilder: (context, index) {
+                  final UserGuidanceModel guidance = documentation.userGuidance[index];
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Step ${guidance.step}', style: Theme.of(context).textTheme.titleMedium),
+                        const SizedBox(height: 4),
+                        Text(guidance.title, style: Theme.of(context).textTheme.titleLarge),
+                        const SizedBox(height: 8),
+                        const Text('Instruction', style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text(guidance.instruction),
+                        const SizedBox(height: 8),
+                        const Text('Expected Result', style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text(guidance.expectedResult),
+                      ],
+                    ),
+                  );
+                },
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }
+
+

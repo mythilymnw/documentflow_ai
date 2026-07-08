@@ -49,6 +49,13 @@ class _$DocumentationModelSerializer
           const FullType(FeatureModel),
         ]),
       ),
+      'userGuidance',
+      serializers.serialize(
+        object.userGuidance,
+        specifiedType: const FullType(BuiltList, const [
+          const FullType(UserGuidanceModel),
+        ]),
+      ),
     ];
 
     return result;
@@ -109,6 +116,17 @@ class _$DocumentationModelSerializer
                 as BuiltList<Object?>,
           );
           break;
+        case 'userGuidance':
+          result.userGuidance.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(UserGuidanceModel),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
+          break;
       }
     }
 
@@ -125,6 +143,8 @@ class _$DocumentationModel extends DocumentationModel {
   final BuiltList<WorkflowModel> workflow;
   @override
   final BuiltList<FeatureModel> features;
+  @override
+  final BuiltList<UserGuidanceModel> userGuidance;
 
   factory _$DocumentationModel([
     void Function(DocumentationModelBuilder)? updates,
@@ -135,6 +155,7 @@ class _$DocumentationModel extends DocumentationModel {
     required this.screens,
     required this.workflow,
     required this.features,
+    required this.userGuidance,
   }) : super._();
   @override
   DocumentationModel rebuild(
@@ -152,7 +173,8 @@ class _$DocumentationModel extends DocumentationModel {
         applicationName == other.applicationName &&
         screens == other.screens &&
         workflow == other.workflow &&
-        features == other.features;
+        features == other.features &&
+        userGuidance == other.userGuidance;
   }
 
   @override
@@ -162,6 +184,7 @@ class _$DocumentationModel extends DocumentationModel {
     _$hash = $jc(_$hash, screens.hashCode);
     _$hash = $jc(_$hash, workflow.hashCode);
     _$hash = $jc(_$hash, features.hashCode);
+    _$hash = $jc(_$hash, userGuidance.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -172,7 +195,8 @@ class _$DocumentationModel extends DocumentationModel {
           ..add('applicationName', applicationName)
           ..add('screens', screens)
           ..add('workflow', workflow)
-          ..add('features', features))
+          ..add('features', features)
+          ..add('userGuidance', userGuidance))
         .toString();
   }
 }
@@ -203,6 +227,12 @@ class DocumentationModelBuilder
   set features(ListBuilder<FeatureModel>? features) =>
       _$this._features = features;
 
+  ListBuilder<UserGuidanceModel>? _userGuidance;
+  ListBuilder<UserGuidanceModel> get userGuidance =>
+      _$this._userGuidance ??= ListBuilder<UserGuidanceModel>();
+  set userGuidance(ListBuilder<UserGuidanceModel>? userGuidance) =>
+      _$this._userGuidance = userGuidance;
+
   DocumentationModelBuilder();
 
   DocumentationModelBuilder get _$this {
@@ -212,6 +242,7 @@ class DocumentationModelBuilder
       _screens = $v.screens.toBuilder();
       _workflow = $v.workflow.toBuilder();
       _features = $v.features.toBuilder();
+      _userGuidance = $v.userGuidance.toBuilder();
       _$v = null;
     }
     return this;
@@ -244,6 +275,7 @@ class DocumentationModelBuilder
             screens: screens.build(),
             workflow: workflow.build(),
             features: features.build(),
+            userGuidance: userGuidance.build(),
           );
     } catch (_) {
       late String _$failedField;
@@ -254,6 +286,8 @@ class DocumentationModelBuilder
         workflow.build();
         _$failedField = 'features';
         features.build();
+        _$failedField = 'userGuidance';
+        userGuidance.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
           r'DocumentationModel',
