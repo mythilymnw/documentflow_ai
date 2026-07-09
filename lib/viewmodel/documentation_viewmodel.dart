@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:docuflow_ai/implementation/gemini_service_impl.dart';
@@ -86,9 +87,26 @@ class DocumentationViewModel extends Notifier<DocumentationState> {
     state = state.copyWith(isLoading: true, clearError: true);
 
     try {
-      final repository = ref.read(documentationRepositoryProvider);
       final videoFile = File(state.selectedVideo!.path!);
-      final newDocumentation = await repository.generateDocumentation(videoFile);
+
+      // Read video file bytes
+      final videoBytes = await videoFile.readAsBytes();
+
+      // Detect MIME type from file extension
+      final fileExtension = videoFile.path.split('.').last.toLowerCase();
+      final mimeType = _getMimeType(fileExtension);
+
+      // Get file name from path
+      final fileName = videoFile.path.split('/').last;
+
+      // Generate documentation through repository
+      final repository = ref.read(documentationRepositoryProvider);
+      final newDocumentation = await repository.generateDocumentation(
+        videoBytes: videoBytes,
+        mimeType: mimeType,
+        fileName: fileName,
+      );
+
       state = state.copyWith(
         isLoading: false,
         documentation: newDocumentation,
@@ -98,6 +116,30 @@ class DocumentationViewModel extends Notifier<DocumentationState> {
         isLoading: false,
         errorMessage: 'Failed to generate documentation: ${e.toString()}',
       );
+    }
+  }
+
+  /// Determines the MIME type based on file extension.
+  String _getMimeType(String extension) {
+    switch (extension) {
+      case 'mp4':
+        return 'video/mp4';
+      case 'avi':
+        return 'video/x-msvideo';
+      case 'mov':
+        return 'video/quicktime';
+      case 'flv':
+        return 'video/x-flv';
+      case 'wmv':
+        return 'video/x-ms-wmv';
+      case 'mkv':
+        return 'video/x-matroska';
+      case 'webm':
+        return 'video/webm';
+      case 'ogv':
+        return 'video/ogg';
+      default:
+        return 'video/mp4'; // Default fallback
     }
   }
 }
@@ -128,22 +170,23 @@ final geminiServiceProvider = Provider<GeminiService>((ref) {
 
 /// Provider for the [Dio] client.
 ///
-/// It is configured with the base URL and API key.
+/// It is configured with the base URL and API key for the Gemini API.
 final dioProvider = Provider<Dio>((ref) {
-
+  // const apiKey = String.fromEnvironment('GEMINI_API_KEY');
 
   if (apiKey.isEmpty) {
-    throw AssertionError('API Key missing');
+    throw AssertionError(
+        'GEMINI_API_KEY is not set. Please provide it via --dart-define=GEMINI_API_KEY=YOUR_KEY');
   }
+
   final options = BaseOptions(
+    baseUrl: 'https://generativelanguage.googleapis.com',
     headers: {
       'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey,
     },
-    queryParameters: {
-      'key': apiKey,
-    },
-    connectTimeout: const Duration(seconds: 30),
-    receiveTimeout: const Duration(minutes: 3),
+    connectTimeout: const Duration(seconds: 60),
+    receiveTimeout: const Duration(seconds: 60),
   );
 
   return Dio(options);
